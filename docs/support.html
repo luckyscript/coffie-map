@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>技术支持 · Support — Coffie Map（啡迹）</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --card: #FFFFFF;
+      --border: #E6DDD0;
+      --text: #1F1814;
+      --muted: #6E6259;
+      --accent: #5C3A21;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #120F0D;
+        --card: #1E1916;
+        --border: #352C26;
+        --text: #F5EFE6;
+        --muted: #A89C93;
+        --accent: #E09F4C;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 28px 16px 64px;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .brand {
+      font-family: Georgia, "New York", "Songti SC", serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    }
+    h1 { font-family: Georgia, "New York", "Songti SC", serif; font-size: 26px; margin: 0 0 8px; }
+    h2 { font-size: 16px; color: var(--accent); margin: 20px 0 6px; }
+    p { font-size: 15px; margin: 6px 0; }
+    .sub { color: var(--muted); font-size: 14px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer { text-align: center; margin-top: 24px; font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">Coffie Map · 啡迹</div>
+      <a href="privacy.html">隐私政策 · Privacy</a>
+    </header>
+
+    <main class="card">
+      <h1>技术支持与常见问题 · Support &amp; FAQ</h1>
+      <p class="sub">感谢使用 Coffie Map（啡迹）记录你的每一杯好咖啡。</p>
+
+      <h2>Q1. 如何在多台设备间同步我的咖啡记录？</h2>
+      <p>请确保你的 iPhone 已在系统「设置」中登录同一 Apple ID 并开启 iCloud 云盘。打开 Coffie Map 进入「足迹 → 设置」即可查看实时 iCloud 同步状态。</p>
+
+      <h2>Q2. 为什么地图上没有显示我身边的咖啡馆？</h2>
+      <p>请检查系统「设置 → 隐私与安全性 → 定位服务 → 啡迹」是否已选择「使用 App 期间」。也可自由拖动地图至任意城市后，轻点顶部的「搜索此区域」实时探索当地咖啡馆。</p>
+
+      <h2>Q3. 如何导出和备份我的数据？</h2>
+      <p>进入应用「足迹 → 右上角设置 → 导出个人全量 JSON 备份」，即可将全部收藏门店、咖啡标签与打卡记录保存至「文件」或分享留底。</p>
+
+      <h2>Q4. 联系开发者 / Contact Developer</h2>
+      <p>如遇到任何问题、闪退或有功能建议，欢迎发送邮件至：<a href="mailto:main.lukai@gmail.com"><strong>main.lukai@gmail.com</strong></a>，我们通常会在 48 小时内回复。</p>
+    </main>
+
+    <footer>
+      <a href="privacy.html">隐私政策 · Privacy Policy</a> &nbsp;·&nbsp; © 2026 Coffie Map
+    </footer>
+  </div>
+</body>
+</html>

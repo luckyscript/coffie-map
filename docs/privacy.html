@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隐私政策 · Privacy Policy — Coffie Map（啡迹）</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --card: #FFFFFF;
+      --border: #E6DDD0;
+      --text: #1F1814;
+      --muted: #6E6259;
+      --accent: #5C3A21;
+      --caramel: #D48B3B;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #120F0D;
+        --card: #1E1916;
+        --border: #352C26;
+        --text: #F5EFE6;
+        --muted: #A89C93;
+        --accent: #E09F4C;
+        --caramel: #F0B66A;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 28px 16px 64px;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .brand {
+      font-family: Georgia, "New York", "Songti SC", serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-switch button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    }
+    h1 {
+      font-family: Georgia, "New York", "Songti SC", serif;
+      font-size: 26px;
+      margin: 0 0 6px;
+    }
+    .updated { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+    h2 {
+      font-size: 17px;
+      margin: 26px 0 8px;
+      color: var(--accent);
+    }
+    p, li { font-size: 15px; color: var(--text); }
+    ul { padding-left: 20px; }
+    .highlight {
+      background: color-mix(in srgb, var(--caramel) 12%, transparent);
+      border-left: 3px solid var(--caramel);
+      padding: 12px 16px;
+      border-radius: 0 12px 12px 0;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">Coffie Map · 啡迹</div>
+      <div class="lang-switch" role="tablist">
+        <button id="btn-zh" class="active" onclick="setLang('zh')">中文</button>
+        <button id="btn-en" onclick="setLang('en')">English</button>
+      </div>
+    </header>
+
+    <main class="card">
+      <!-- 中文版 -->
+      <section id="content-zh">
+        <h1>隐私政策</h1>
+        <div class="updated">生效日期：2026 年 12 月 · 适用应用：Coffie Map（啡迹）iOS 版</div>
+
+        <div class="highlight">
+          <strong>核心承诺：</strong>Coffie Map（啡迹）是一款纯粹、无追踪的个人咖啡地图与品鉴手账应用。我们<strong>不自建服务器收集你的个人数据</strong>，<strong>不接入任何第三方广告或行为分析 SDK</strong>，你的全部咖啡记录与照片完全归你本人所有。
+        </div>
+
+        <h2>1. 数据存储与 iCloud 同步</h2>
+        <p>你在应用中记录的所有咖啡馆收藏、打卡日记、风味标签、消费账单、Citywalk 路线及照片，均默认存储在你的设备本地（SwiftData）。当你的设备登录了 Apple ID 并开启 iCloud 时，这些数据会通过 Apple 原生 <strong>iCloud 私有数据库（CloudKit Private Database）</strong>在你的个人设备间加密同步。开发者无法访问、查看或导出你的私有 iCloud 数据。</p>
+
+        <h2>2. 系统权限使用说明</h2>
+        <ul>
+          <li><strong>位置权限（仅使用期间）</strong>：仅用于在地图上展示你的当前位置、搜索当前城市及周边真实咖啡馆、计算步行距离与 Citywalk 路线规划。你的实时位置不会被上传至任何开发者服务器。你随时可在系统设置中关闭定位权限，关闭后仍可正常手动浏览与记录手账。</li>
+          <li><strong>相册读取权限（PHPicker）</strong>：仅在你主动添加探店照片时，读取你亲自勾选的图片及其拍摄时间与地理位置元数据（EXIF），用于智能辅助补录打卡时间与门店。应用不会扫描你的整本相册。</li>
+          <li><strong>相册写入权限</strong>：仅在你于 Share Studio 中主动点击「保存到相册」时，用于将生成的探店海报图片保存至系统相册。</li>
+          <li><strong>相机权限</strong>：仅在你主动选择现场拍照打卡时调用。</li>
+          <li><strong>运动与物理感应（CoreMotion）</strong>：仅在查看玻璃咖啡豆罐界面时于设备本地实时计算重力方向，用于豆子滚动的物理动效，不记录也不上传任何传感器数据。</li>
+        </ul>
+
+        <h2>3. 地图与外部服务</h2>
+        <p>地图渲染、周边咖啡馆搜索、街景预览及步行路径规划均直接调用 Apple 原生 <strong>MapKit</strong> 框架（遵循 <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple 隐私政策</a>）。当你主动点击「导航」并选择跳转至高德地图、百度地图或 Google Maps 等第三方应用时，仅会将目标门店的名称与坐标移交给所选应用。</p>
+
+        <h2>4. 数据导出与删除权</h2>
+        <p>你可以随时在应用的「足迹 → 设置」中将全部个人数据导出为标准 JSON 备份文件，也可以随时在应用内删除任意打卡记录，或通过卸载应用与在 iOS「设置 → Apple 账户 → iCloud → 管理账户储存空间」中彻底清除所有云端数据。</p>
+
+        <h2>5. 联系我们</h2>
+        <p>如果你对本隐私政策有任何疑问或建议，请前往 <a href="support.html">技术支持页面</a> 或发送邮件至 <a href="mailto:main.lukai@gmail.com">main.lukai@gmail.com</a> 联系开发者。</p>
+      </section>
+
+      <!-- English Version -->
+      <section id="content-en" class="hidden">
+        <h1>Privacy Policy</h1>
+        <div class="updated">Effective Date: December 2026 · App: Coffie Map (iOS)</div>
+
+        <div class="highlight">
+          <strong>Core Commitment:</strong> Coffie Map is a private, tracking-free personal coffee atlas and tasting journal. We <strong>do not operate backend servers to collect your personal data</strong> and <strong>include zero third-party advertising or analytics SDKs</strong>. Your data belongs 100% to you.
+        </div>
+
+        <h2>1. Data Storage &amp; iCloud Sync</h2>
+        <p>All saved cafes, check-in journals, flavor notes, spending logs, Citywalk routes, and photos are stored locally on your device using Apple SwiftData. When signed into iCloud on your Apple devices, data syncs privately via Apple's <strong>CloudKit Private Database</strong>. The developer has no access to your private iCloud data.</p>
+
+        <h2>2. Device Permissions</h2>
+        <ul>
+          <li><strong>Location (When In Use):</strong> Used solely to center the map on your current city, discover nearby cafes, calculate walking distances, and assist with Citywalk routes. Location data is never sent to developer servers.</li>
+          <li><strong>Photos (PHPicker &amp; Save):</strong> Used only when you explicitly select photos for check-ins (including reading EXIF date/location locally to help pre-fill journal entries) or when you tap "Save to Photos" in Share Studio.</li>
+          <li><strong>Camera:</strong> Used only when you choose to take a photo directly inside a check-in.</li>
+          <li><strong>Motion Sensors (CoreMotion):</strong> Processed strictly on-device while viewing the Coffee Bean Jar to simulate real-time gravity tilting; no motion data is stored or transmitted.</li>
+        </ul>
+
+        <h2>3. Apple MapKit &amp; External Navigation</h2>
+        <p>Map tiles, POI search, Look Around previews, and walking directions are powered natively by Apple MapKit and governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>. Opening external navigation apps (such as AMap, Baidu Maps, or Google Maps) passes only the destination cafe name and coordinates upon your explicit tap.</p>
+
+        <h2>4. Data Portability &amp; Deletion</h2>
+        <p>You can export all your records as a standard JSON backup anytime from <em>Passport → Settings</em>, delete individual records in-app, or remove all cloud data via iOS <em>Settings → Apple Account → iCloud → Manage Account Storage</em>.</p>
+
+        <h2>5. Contact</h2>
+        <p>For privacy inquiries, please visit our <a href="support.html">Support Page</a> or email the developer at <a href="mailto:main.lukai@gmail.com">main.lukai@gmail.com</a>.</p>
+      </section>
+    </main>
+
+    <footer>
+      <a href="support.html">技术支持 · Support</a> &nbsp;·&nbsp; © 2026 Coffie Map
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.getElementById('content-zh').classList.toggle('hidden', lang !== 'zh');
+      document.getElementById('content-en').classList.toggle('hidden', lang !== 'en');
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
+  </script>
+</body>
+</html>

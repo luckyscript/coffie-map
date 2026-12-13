@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffie Map（啡迹）— 个人精品咖啡地图与品鉴手账</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --card: #FFFFFF;
+      --border: #E6DDD0;
+      --text: #1F1814;
+      --muted: #6E6259;
+      --accent: #5C3A21;
+      --caramel: #D48B3B;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #120F0D;
+        --card: #1E1916;
+        --border: #352C26;
+        --text: #F5EFE6;
+        --muted: #A89C93;
+        --accent: #E09F4C;
+        --caramel: #F0B66A;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .card {
+      max-width: 560px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 38px 28px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--caramel);
+      background: color-mix(in srgb, var(--caramel) 14%, transparent);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: Georgia, "New York", "Songti SC", serif;
+      font-size: 30px;
+      margin: 0 0 10px;
+      color: var(--text);
+    }
+    p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--muted);
+      margin: 0 0 26px;
+    }
+    .links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    footer {
+      margin-top: 26px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">iOS Native · SwiftUI &amp; iCloud</span>
+    <h1>Coffie Map · 啡迹</h1>
+    <p>把喝过的每一家独立咖啡馆，变成贴在地图上的拍立得照片，和装进透明玻璃罐里的温暖咖啡豆。</p>
+    <div class="links">
+      <a class="btn btn-primary" href="privacy.html">隐私政策 · Privacy Policy</a>
+      <a class="btn btn-secondary" href="support.html">技术支持 · Support</a>
+    </div>
+    <footer>联系开发者：<a href="mailto:main.lukai@gmail.com" style="color:inherit;">main.lukai@gmail.com</a></footer>
+  </main>
+</body>
+</html>
