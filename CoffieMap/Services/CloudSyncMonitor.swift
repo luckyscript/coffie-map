@@ -3,7 +3,9 @@ import CoreData
 import Foundation
 import Observation
 import SwiftData
+#if DEBUG
 import UIKit
+#endif
 
 /// Observes live SwiftData/CloudKit Private DB sync events, performs real CKContainer probes,
 /// and surfaces exact diagnostics (container ID, setup/export/import status, and any real errors).
@@ -22,10 +24,12 @@ final class CloudSyncMonitor {
 
     var isCloudKitContainerActive: Bool = false
     var isRefreshing: Bool = false
+    #if DEBUG
     var isBootstrappingSchema: Bool = false
+    #endif
     var statusKind: StatusKind = .localFallback
-    var statusHeadline: String = "本地离线存储模式"
-    var statusDetail: String = "等待签名后自动启用 iCloud 同步"
+    var statusHeadline: String = "本地存储模式"
+    var statusDetail: String = "记录安全保存在本机"
 
     var setupStateText: String = "未开始"
     var exportStateText: String = "暂无上传记录"
@@ -35,7 +39,9 @@ final class CloudSyncMonitor {
     var lastSyncDate: Date?
 
     var onDidImportRemoteChanges: (@MainActor () -> Void)?
+    #if DEBUG
     private var pendingSchemaProbeCleanup: (@MainActor () -> Void)?
+    #endif
 
     private var notificationToken: NSObjectProtocol?
 
@@ -48,18 +54,26 @@ final class CloudSyncMonitor {
         self.isCloudKitContainerActive = cloudKitActive
         if cloudKitActive {
             statusKind = .syncing
-            statusHeadline = "CloudKit 容器已挂载"
-            statusDetail = "容器：\(Self.containerIdentifier) · 等待首次同步..."
+            statusHeadline = "正在连接个人 iCloud..."
+            statusDetail = "正在检查跨设备同步状态"
             Task { await probeCloudKitConnectivity() }
         } else if let initError {
             statusKind = .error
-            statusHeadline = "CloudKit 初始化失败（已安全降级本地）"
+            statusHeadline = "iCloud 同步暂不可用（已保存在本地）"
+            #if DEBUG
             statusDetail = initError
+            #else
+            statusDetail = "您的所有打卡记录仍安全保存在本机"
+            #endif
             lastErrorMessage = initError
         } else {
             statusKind = .localFallback
             statusHeadline = "本地离线存储模式"
+            #if DEBUG
             statusDetail = "未检测到已签名的 iCloud 权限（模拟器无签名或未选 Team）"
+            #else
+            statusDetail = "当前仅本地存储，记录安全保存在本机"
+            #endif
         }
     }
 
@@ -82,47 +96,51 @@ final class CloudSyncMonitor {
 
                 if hasCoreDataZone {
                     statusKind = .synced
-                    statusHeadline = "已连接并同步至个人 iCloud"
+                    statusHeadline = "已同步至个人 iCloud"
                     lastProbeSummary = "[\(checkedTime)] 容器连通正常 · 已检测到 SwiftData 同步分区（\(zones.count) 个分区）"
                 } else {
                     statusKind = .syncing
-                    statusHeadline = "iCloud 容器连通，等待首次上传建表"
-                    lastProbeSummary = "[\(checkedTime)] 容器连通正常，但云端尚未收到 CoreData 分区（请先打卡或点下方一键建表）"
+                    statusHeadline = "已连接个人 iCloud"
+                    lastProbeSummary = "[\(checkedTime)] 容器连通正常，等待首次记录上传"
                 }
 
                 if let lastSyncDate {
-                    statusDetail = "最近完成同步：\(lastSyncDate.formatted(date: .omitted, time: .standard))"
+                    statusDetail = "最近同步：\(lastSyncDate.formatted(date: .omitted, time: .shortened))"
                 } else {
-                    statusDetail = lastProbeSummary
+                    statusDetail = hasCoreDataZone ? "跨设备加密自动同步已开启" : "记录第一杯咖啡后将自动开始云端同步"
                 }
 
             case .noAccount:
                 statusKind = .accountUnavailable
                 statusHeadline = "设备未登录 iCloud"
-                statusDetail = "[\(checkedTime)] 请在系统「设置」登录 Apple ID 并开启 iCloud 云盘"
-                lastProbeSummary = statusDetail
+                statusDetail = "请在系统「设置」登录 Apple ID 并开启 iCloud 云盘"
+                lastProbeSummary = "[\(checkedTime)] \(statusDetail)"
 
             case .restricted:
                 statusKind = .accountUnavailable
                 statusHeadline = "iCloud 访问受限"
-                statusDetail = "[\(checkedTime)] 受设备策略限制，当前仅本地存储"
-                lastProbeSummary = statusDetail
+                statusDetail = "受设备策略限制，当前仅保存在本地"
+                lastProbeSummary = "[\(checkedTime)] \(statusDetail)"
 
             case .couldNotDetermine, .temporarilyUnavailable:
                 statusKind = .accountUnavailable
                 statusHeadline = "暂无法连接 Apple iCloud"
-                statusDetail = "[\(checkedTime)] 请检查网络或稍后重试"
-                lastProbeSummary = statusDetail
+                statusDetail = "请检查网络连接或稍后重试"
+                lastProbeSummary = "[\(checkedTime)] \(statusDetail)"
 
             @unknown default:
                 break
             }
         } catch {
             statusKind = .error
-            statusHeadline = "CloudKit 连通失败（点击查看原因）"
+            statusHeadline = "iCloud 连接暂不可用"
+            #if DEBUG
             statusDetail = "[\(checkedTime)] \(error.localizedDescription)"
+            #else
+            statusDetail = "请检查网络或 iCloud 设置后重试"
+            #endif
             lastErrorMessage = error.localizedDescription
-            lastProbeSummary = statusDetail
+            lastProbeSummary = "[\(checkedTime)] \(error.localizedDescription)"
         }
     }
 
@@ -301,7 +319,11 @@ final class CloudSyncMonitor {
             lastErrorMessage = errorMessage
             statusKind = .error
             statusHeadline = "iCloud 同步遇阻（数据已安全保存在本地）"
+            #if DEBUG
             statusDetail = "[\(stamp)] \(errorMessage)"
+            #else
+            statusDetail = "稍后将自动重试同步"
+            #endif
             switch type {
             case .setup: setupStateText = "失败：\(errorMessage)"
             case .export: exportStateText = "失败：\(errorMessage)"
@@ -316,7 +338,7 @@ final class CloudSyncMonitor {
             switch type {
             case .setup:
                 setupStateText = "初始化中..."
-                statusHeadline = "正在初始化 CloudKit 容器..."
+                statusHeadline = "正在准备 iCloud 同步..."
             case .import:
                 importStateText = "拉取中..."
                 statusHeadline = "正在从 iCloud 拉取最新记录..."
@@ -336,7 +358,8 @@ final class CloudSyncMonitor {
                 exportStateText = "已上传 (\(stamp))"
                 statusKind = .synced
                 statusHeadline = "已同步至个人 iCloud"
-                statusDetail = "最近上传：\(stamp)"
+                statusDetail = "最近同步：\((endDate ?? Date()).formatted(date: .omitted, time: .shortened))"
+                #if DEBUG
                 if let cleanup = pendingSchemaProbeCleanup {
                     // Wait 1.5s so schema export is fully committed, then remove temp probe records
                     Task {
@@ -344,11 +367,12 @@ final class CloudSyncMonitor {
                         cleanup()
                     }
                 }
+                #endif
             case .import:
                 importStateText = "已拉取 (\(stamp))"
                 statusKind = .synced
                 statusHeadline = "已同步至个人 iCloud"
-                statusDetail = "最近拉取：\(stamp)"
+                statusDetail = "最近同步：\((endDate ?? Date()).formatted(date: .omitted, time: .shortened))"
                 onDidImportRemoteChanges?()
             @unknown default:
                 break

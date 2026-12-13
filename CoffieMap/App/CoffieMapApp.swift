@@ -79,17 +79,21 @@ struct CoffieMapApp: App {
         .modelContainer(sharedModelContainer)
     }
 
-    /// Detects whether Xcode signed the iCloud CloudKit entitlement into the running app binary
-    /// so unsigned CI/Simulator runs fall back safely while signed Developer builds auto-enable CloudKit.
+    /// Enables CloudKit on all signed physical-device builds (Development, TestFlight, App Store)
+    /// while safely falling back to local storage on unsigned Simulator / XCTest runs.
     private static func binaryHasSignedCloudKitEntitlement() -> Bool {
         if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil {
             return false
         }
+        #if targetEnvironment(simulator)
         guard let execURL = Bundle.main.executableURL,
               let data = try? Data(contentsOf: execURL, options: [.mappedIfSafe]),
               let marker = "com.apple.developer.icloud-services".data(using: .utf8) else {
             return false
         }
         return data.range(of: marker) != nil
+        #else
+        return true
+        #endif
     }
 }

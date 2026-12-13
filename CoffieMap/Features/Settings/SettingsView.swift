@@ -63,6 +63,7 @@ struct SettingsView: View {
                     .padding(.vertical, 2)
 
                     if cloudSyncMonitor.isCloudKitContainerActive {
+                        #if DEBUG
                         VStack(alignment: .leading, spacing: 5) {
                             diagnosticRow("容器 ID", CloudSyncMonitor.containerIdentifier)
                             diagnosticRow("初始化", cloudSyncMonitor.setupStateText)
@@ -76,6 +77,7 @@ struct SettingsView: View {
                             }
                         }
                         .padding(.vertical, 2)
+                        #endif
 
                         Button {
                             HapticsManager.shared.mediumTap()
@@ -84,9 +86,9 @@ struct SettingsView: View {
                             HStack {
                                 if cloudSyncMonitor.isRefreshing {
                                     ProgressView().controlSize(.small)
-                                    Text("正在向 Apple CloudKit 探测连通性...")
+                                    Text("正在刷新 iCloud 同步状态...")
                                 } else {
-                                    Label("检测并刷新 iCloud 同步状态", systemImage: "arrow.triangle.2.circlepath")
+                                    Label("刷新 iCloud 同步状态", systemImage: "arrow.triangle.2.circlepath")
                                 }
                             }
                             .foregroundStyle(CoffeeTheme.roastAccent)
@@ -123,12 +125,14 @@ struct SettingsView: View {
                 } footer: {
                     #if DEBUG
                     Text("开发调试提示：点击「一键初始化 10 张 CloudKit 表」并等待上方「上传 (Export)」显示已上传后，刷新 CloudKit Console 的 Development → Schema 即可看到全部 10 张 CD_* 表并执行 Deploy to Production。")
+                    #else
+                    Text("所有咖啡打卡与手账均加密存储在您的个人 iCloud 私有空间中，仅您本人可见。")
                     #endif
                 }
 
                 Section("本地数据与备份") {
                     HStack {
-                        Label("SwiftData 本地存储", systemImage: "internaldrive")
+                        Label("本地存储", systemImage: "internaldrive")
                         Spacer()
                         Text("\(spots.count) 家门店 / \(checkIns.count) 条手账")
                             .font(.caption)
@@ -170,6 +174,7 @@ struct SettingsView: View {
         }
     }
 
+    #if DEBUG
     private func diagnosticRow(_ title: String, _ value: String) -> some View {
         HStack(alignment: .top) {
             Text(title)
@@ -183,6 +188,7 @@ struct SettingsView: View {
             Spacer(minLength: 0)
         }
     }
+    #endif
 
     @ViewBuilder
     private var syncStatusIcon: some View {
