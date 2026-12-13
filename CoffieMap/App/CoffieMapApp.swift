@@ -9,6 +9,9 @@ struct CoffieMapApp: App {
     private let sharedModelContainer: ModelContainer
 
     init() {
+        // Initialize monitor FIRST so NSPersistentCloudKitContainer setup events & errors are never missed!
+        let monitor = CloudSyncMonitor()
+
         let schema = Schema([
             CafeSpot.self,
             CafeTag.self,
@@ -25,16 +28,19 @@ struct CoffieMapApp: App {
         let cloudKitEntitled = Self.binaryHasSignedCloudKitEntitlement()
         var container: ModelContainer?
         var cloudKitActive = false
+        var cloudInitError: String?
 
         if cloudKitEntitled {
             let cloudConfig = ModelConfiguration(
                 schema: schema,
                 isStoredInMemoryOnly: false,
-                cloudKitDatabase: .automatic
+                cloudKitDatabase: .private(CloudSyncMonitor.containerIdentifier)
             )
-            if let cloudContainer = try? ModelContainer(for: schema, configurations: [cloudConfig]) {
-                container = cloudContainer
+            do {
+                container = try ModelContainer(for: schema, configurations: [cloudConfig])
                 cloudKitActive = true
+            } catch {
+                cloudInitError = error.localizedDescription
             }
         }
 
@@ -60,7 +66,8 @@ struct CoffieMapApp: App {
             }
         }
 
-        self._cloudSyncMonitor = State(initialValue: CloudSyncMonitor(isCloudKitContainerActive: cloudKitActive))
+        monitor.markContainerInitialized(cloudKitActive: cloudKitActive, initError: cloudInitError)
+        self._cloudSyncMonitor = State(initialValue: monitor)
     }
 
     var body: some Scene {

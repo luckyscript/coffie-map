@@ -47,7 +47,7 @@ struct SettingsView: View {
                     }
                 }
 
-                Section("iCloud 跨设备自动同步") {
+                Section {
                     HStack(spacing: 12) {
                         syncStatusIcon
                         VStack(alignment: .leading, spacing: 3) {
@@ -63,13 +63,54 @@ struct SettingsView: View {
                     .padding(.vertical, 2)
 
                     if cloudSyncMonitor.isCloudKitContainerActive {
-                        Button {
-                            HapticsManager.shared.lightTap()
-                            Task { await cloudSyncMonitor.refreshAccountStatus() }
-                        } label: {
-                            Label("刷新 iCloud 同步状态", systemImage: "arrow.triangle.2.circlepath")
-                                .foregroundStyle(CoffeeTheme.roastAccent)
+                        VStack(alignment: .leading, spacing: 5) {
+                            diagnosticRow("容器 ID", CloudSyncMonitor.containerIdentifier)
+                            diagnosticRow("初始化", cloudSyncMonitor.setupStateText)
+                            diagnosticRow("上传 (Export)", cloudSyncMonitor.exportStateText)
+                            diagnosticRow("拉取 (Import)", cloudSyncMonitor.importStateText)
+                            if !cloudSyncMonitor.lastProbeSummary.isEmpty {
+                                Text(cloudSyncMonitor.lastProbeSummary)
+                                    .font(.caption2)
+                                    .foregroundStyle(CoffeeTheme.textSecondary)
+                                    .padding(.top, 2)
+                            }
                         }
+                        .padding(.vertical, 2)
+
+                        Button {
+                            HapticsManager.shared.mediumTap()
+                            Task { await cloudSyncMonitor.probeCloudKitConnectivity() }
+                        } label: {
+                            HStack {
+                                if cloudSyncMonitor.isRefreshing {
+                                    ProgressView().controlSize(.small)
+                                    Text("正在向 Apple CloudKit 探测连通性...")
+                                } else {
+                                    Label("检测并刷新 iCloud 同步状态", systemImage: "arrow.triangle.2.circlepath")
+                                }
+                            }
+                            .foregroundStyle(CoffeeTheme.roastAccent)
+                        }
+                        .disabled(cloudSyncMonitor.isRefreshing)
+
+                        #if DEBUG
+                        Button {
+                            HapticsManager.shared.mediumTap()
+                            cloudSyncMonitor.bootstrapAllSchemaTablesInDevelopment(context: context)
+                        } label: {
+                            HStack {
+                                if cloudSyncMonitor.isBootstrappingSchema {
+                                    ProgressView().controlSize(.small)
+                                    Text("正在向 CloudKit 写入 10 张表并清理探针...")
+                                } else {
+                                    Label("一键初始化 10 张 CloudKit 表（开发调试）", systemImage: "icloud.and.arrow.up.fill")
+                                }
+                            }
+                            .foregroundStyle(CoffeeTheme.caramel)
+                            .fontWeight(.semibold)
+                        }
+                        .disabled(cloudSyncMonitor.isBootstrappingSchema)
+                        #endif
                     }
 
                     Button("整理并合并多端重复标签") {
@@ -77,6 +118,12 @@ struct SettingsView: View {
                         HapticsManager.shared.success()
                     }
                     .foregroundStyle(CoffeeTheme.textPrimary)
+                } header: {
+                    Text("iCloud 跨设备自动同步")
+                } footer: {
+                    #if DEBUG
+                    Text("开发调试提示：点击「一键初始化 10 张 CloudKit 表」并等待上方「上传 (Export)」显示已上传后，刷新 CloudKit Console 的 Development → Schema 即可看到全部 10 张 CD_* 表并执行 Deploy to Production。")
+                    #endif
                 }
 
                 Section("本地数据与备份") {
@@ -118,8 +165,22 @@ struct SettingsView: View {
                 backupURL = try? BackupExportService.exportBackupJSON(spots: spots, checkIns: checkIns)
             }
             .task {
-                await cloudSyncMonitor.refreshAccountStatus()
+                await cloudSyncMonitor.probeCloudKitConnectivity()
             }
+        }
+    }
+
+    private func diagnosticRow(_ title: String, _ value: String) -> some View {
+        HStack(alignment: .top) {
+            Text(title)
+                .font(.caption)
+                .foregroundStyle(CoffeeTheme.textSecondary)
+                .frame(width: 82, alignment: .leading)
+            Text(value)
+                .font(.caption.monospaced())
+                .foregroundStyle(CoffeeTheme.textPrimary)
+                .textSelection(.enabled)
+            Spacer(minLength: 0)
         }
     }
 
