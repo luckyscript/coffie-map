@@ -149,11 +149,21 @@ struct SettingsView: View {
 
                 Section("关于 Coffie Map（啡迹）") {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("Coffie Map · 啡迹 v1.0.0")
+                        Text("Coffie Map · 啡迹\(appVersionSuffix)")
                             .font(.system(size: 15, weight: .bold))
                         Text("融合照片气泡轻地图探索与物理玻璃咖啡豆罐收集体验的原生 iOS 精品咖啡手账，支持个人 iCloud 私有自动同步。")
                             .font(.caption)
                             .foregroundStyle(CoffeeTheme.textSecondary)
+
+                        Text("APP 备案号：浙ICP备2023003511号-4A")
+                            .font(.subheadline)
+                            .foregroundStyle(CoffeeTheme.textPrimary)
+                            .textSelection(.enabled)
+
+                        if let filingURL = URL(string: "https://beian.miit.gov.cn/") {
+                            Link("工信部备案查询", destination: filingURL)
+                                .font(.subheadline)
+                        }
                     }
                     .padding(.vertical, 4)
                 }
@@ -172,6 +182,13 @@ struct SettingsView: View {
                 await cloudSyncMonitor.probeCloudKitConnectivity()
             }
         }
+    }
+
+    private var appVersionSuffix: String {
+        guard let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String else {
+            return ""
+        }
+        return " v\(version)"
     }
 
     #if DEBUG
